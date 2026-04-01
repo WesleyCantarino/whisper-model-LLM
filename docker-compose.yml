@@ -1,0 +1,32 @@
+services:
+  whisper-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: whisper-api
+    ports:
+      - "8000:8000"
+    environment:
+      - WHISPER_MODEL=large-v2
+      - PORT=8000
+    volumes:
+      - whisper-cache:/root/.cache/whisper
+    networks:
+      - evolution-net
+    restart: unless-stopped
+
+    # ── GPU (descomente se tiver NVIDIA) ──────────────────────────
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  whisper-cache:
+
+networks:
+  evolution-net:
+    external: true

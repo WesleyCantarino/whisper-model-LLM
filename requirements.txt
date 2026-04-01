@@ -1,0 +1,14 @@
+# Whisper (instala direto do GitHub)
+git+https://github.com/openai/whisper.git
+
+# API
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# PyTorch (versão padrão do PyPI, sem índice customizado)
+torch==2.3.0
+torchaudio==2.3.0
+
+# Utilitários
+numpy==1.26.4
